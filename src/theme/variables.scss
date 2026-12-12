@@ -1,0 +1,79 @@
+// Thème Immo CD : palette à contraste vérifié (texte ≥ 4,5:1 sur fond clair).
+:root {
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ion-color-primary: #0e7c66;
+  --ion-color-primary-rgb: 14, 124, 102;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0c6d5a;
+  --ion-color-primary-tint: #268975;
+
+  --ion-color-secondary: #2457c5;
+  --ion-color-secondary-rgb: 36, 87, 197;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #204cad;
+  --ion-color-secondary-tint: #3a68cb;
+
+  --ion-color-dark: #0f1b2d;
+  --ion-color-dark-rgb: 15, 27, 45;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #0d1828;
+  --ion-color-dark-tint: #273242;
+
+  --ion-color-danger: #b4372f;
+  --ion-color-danger-rgb: 180, 55, 47;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e3029;
+  --ion-color-danger-tint: #bc4b44;
+
+  --ion-color-warning: #b8620b;
+  --ion-color-warning-rgb: 184, 98, 11;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #a2560a;
+  --ion-color-warning-tint: #bf7223;
+
+  --ion-color-success: #0e7c66;
+  --ion-color-success-rgb: 14, 124, 102;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0c6d5a;
+  --ion-color-success-tint: #268975;
+
+  --ion-background-color: #f4f6f9;
+  --ion-text-color: #0f1b2d;
+
+  // Jetons Immo CD
+  --immo-ink: #0f1b2d;
+  --immo-muted: #5f6b7d;
+  --immo-line: #e3e7ee;
+  --immo-surface: #ffffff;
+  --immo-radius: 14px;
+  --immo-teal-soft: #e3f3ee;
+  --immo-blue-soft: #e8eefb;
+  --immo-amber-soft: #fcefdf;
+  --immo-plum: #7a3e9d;
+  --immo-plum-soft: #f3eaf8;
+  --immo-red-soft: #fbeceb;
+}
+
+// Mode sombre (préférence du système) : mêmes jetons, valeurs inversées.
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #0b1320;
+    --ion-text-color: #e8edf5;
+    --immo-ink: #e8edf5;
+    --immo-muted: #9aa7ba;
+    --immo-line: #223047;
+    --immo-surface: #121d2e;
+    --immo-teal-soft: #0f2f29;
+    --immo-blue-soft: #14233f;
+    --immo-amber-soft: #33240f;
+    --immo-plum-soft: #2a1a35;
+    --immo-red-soft: #3a1a18;
+  }
+}

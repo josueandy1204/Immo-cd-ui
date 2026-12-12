@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true" class="auth-content">
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="brand-mark" aria-hidden="true">IM</div>
+      <h1 id="login-title">Bienvenue</h1>
+      <p class="subtitle">Connectez-vous à votre espace Immo CD.</p>
+
+      @if (error()) {
+      <ion-text color="danger">
+        <div class="error-banner" role="alert">{{ error() }}</div>
+      </ion-text>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ion-list lines="none">
+          <ion-item class="form-item" [class.invalid]="f.email.touched && f.email.invalid">
+            <ion-input
+              label="Adresse email"
+              label-placement="floating"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="vous@exemple.com"
+              [clearInput]="true"
+            />
+          </ion-item>
+          @if (f.email.touched && f.email.invalid) {
+          <ion-note color="danger" class="field-error">
+            {{ f.email.hasError('required') ? 'Adresse email requise' : 'Adresse email invalide' }}
+          </ion-note>
+          }
+
+          <ion-item class="form-item" [class.invalid]="f.password.touched && f.password.invalid">
+            <ion-input
+              label="Mot de passe"
+              label-placement="floating"
+              type="password"
+              formControlName="password"
+              autocomplete="current-password"
+              [clearOnEdit]="false"
+            />
+          </ion-item>
+          @if (f.password.touched && f.password.hasError('required')) {
+          <ion-note color="danger" class="field-error">Mot de passe requis</ion-note>
+          }
+        </ion-list>
+
+        <ion-button class="submit-button" expand="block" type="submit" [disabled]="loading()">
+          @if (loading()) {
+          <ion-spinner name="crescent" />
+          <span>Connexion…</span>
+          } @else {
+          <span>Se connecter</span>
+          }
+        </ion-button>
+      </form>
+
+      <div class="divider" aria-label="Ou">
+        <span>ou</span>
+      </div>
+
+      <app-google-button (credential)="onGoogle($event)" />
+
+      <p class="auth-footer">
+        Pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+    </section>
+  </main>
+</ion-content>

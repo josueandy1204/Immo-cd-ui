@@ -1,0 +1,122 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Créer un compte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="auth-content">
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="register-title">
+      <div class="brand-mark" aria-hidden="true">IM</div>
+      <h1 id="register-title">Inscription</h1>
+      <p class="subtitle">Créez votre compte Immo CD.</p>
+
+      @if (error()) {
+      <ion-text color="danger">
+        <div class="error-banner" role="alert">{{ error() }}</div>
+      </ion-text>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ion-list lines="none">
+          <div class="name-grid">
+            <div>
+              <ion-item class="form-item" [class.invalid]="f.firstName.touched && f.firstName.invalid">
+                <ion-input
+                  label="Prénom"
+                  label-placement="floating"
+                  type="text"
+                  formControlName="firstName"
+                  autocomplete="given-name"
+                />
+              </ion-item>
+              @if (f.firstName.touched && f.firstName.invalid) {
+              <ion-note color="danger" class="field-error">Prénom requis</ion-note>
+              }
+            </div>
+
+            <div>
+              <ion-item class="form-item" [class.invalid]="f.lastName.touched && f.lastName.invalid">
+                <ion-input
+                  label="Nom"
+                  label-placement="floating"
+                  type="text"
+                  formControlName="lastName"
+                  autocomplete="family-name"
+                />
+              </ion-item>
+              @if (f.lastName.touched && f.lastName.invalid) {
+              <ion-note color="danger" class="field-error">Nom requis</ion-note>
+              }
+            </div>
+          </div>
+
+          <ion-item class="form-item" [class.invalid]="f.email.touched && f.email.invalid">
+            <ion-input
+              label="Adresse email"
+              label-placement="floating"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="vous@exemple.com"
+              [clearInput]="true"
+            />
+          </ion-item>
+          @if (f.email.touched && f.email.invalid) {
+          <ion-note color="danger" class="field-error">
+            {{ f.email.hasError('required') ? 'Adresse email requise' : 'Adresse email invalide' }}
+          </ion-note>
+          }
+
+          <ion-item class="form-item" [class.invalid]="f.password.touched && f.password.invalid">
+            <ion-input
+              label="Mot de passe"
+              label-placement="floating"
+              type="password"
+              formControlName="password"
+              autocomplete="new-password"
+              [clearOnEdit]="false"
+            />
+          </ion-item>
+          @if (f.password.touched && f.password.invalid) {
+          <ion-note color="danger" class="field-error">
+            {{ f.password.hasError('required') ? 'Mot de passe requis' : 'Minimum 8 caractères' }}
+          </ion-note>
+          }
+
+          <ion-item
+            class="form-item"
+            [class.invalid]="f.confirmPassword.touched && (f.confirmPassword.invalid || form.hasError('passwordMismatch'))"
+          >
+            <ion-input
+              label="Confirmer le mot de passe"
+              label-placement="floating"
+              type="password"
+              formControlName="confirmPassword"
+              autocomplete="new-password"
+              [clearOnEdit]="false"
+            />
+          </ion-item>
+          @if (f.confirmPassword.touched && form.hasError('passwordMismatch')) {
+          <ion-note color="danger" class="field-error">Les mots de passe ne correspondent pas</ion-note>
+          }
+        </ion-list>
+
+        <ion-button class="submit-button" expand="block" type="submit" [disabled]="loading()">
+          @if (loading()) {
+          <ion-spinner name="crescent" />
+          <span>Création…</span>
+          } @else {
+          <span>Créer mon compte</span>
+          }
+        </ion-button>
+      </form>
+
+      <p class="auth-footer">
+        Déjà un compte ?
+        <a routerLink="/login">Se connecter</a>
+      </p>
+    </section>
+  </main>
+</ion-content>
