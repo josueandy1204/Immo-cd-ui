@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   IonButton,
@@ -41,7 +41,7 @@ import { toLocalDateTime } from '../../features/shared/format';
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding">
-      <p class="muted">{{ property().title }}</p>
+      <p class="muted">{{ property.title }}</p>
       <form class="form" [formGroup]="form" (ngSubmit)="submit()">
         <ion-input
           formControlName="preferredAt"
@@ -74,7 +74,7 @@ import { toLocalDateTime } from '../../features/shared/format';
   `,
 })
 export class VisitRequestModalComponent {
-  readonly property = input.required<Property>();
+  @Input({ required: true }) property!: Property;
 
   private readonly api = inject(VisitApi);
   private readonly modals = inject(ModalController);
@@ -98,7 +98,7 @@ export class VisitRequestModalComponent {
     this.sending.set(true);
     this.error.set(null);
     this.api
-      .request(this.property().id, {
+      .request(this.property.id, {
         preferredAt: toLocalDateTime(new Date(preferredAt)),
         message: message.trim() || null,
       })
