@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'immo-cd-ui',
+  appId: 'com.andy.immocd',
+  appName: 'Immo CD',
   webDir: 'www',
 };
 
